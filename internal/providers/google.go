@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-type GoogleUserinfoResponse struct {
+type GoogleUserInfoResponse struct {
 	Email string `json:"email"`
 }
 
@@ -27,7 +27,7 @@ func GetGoogleEmail(client *http.Client) (string, error) {
 		return "", bodyErr
 	}
 
-	var user GoogleUserinfoResponse
+	var user GoogleUserInfoResponse
 
 	jsonErr := json.Unmarshal(body, &user)
 
